@@ -552,32 +552,50 @@
 
 .team-modal__source {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 32px;
+  right: 32px;
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(18, 18, 18, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: var(--color-white);
-  opacity: 0.8;
-  transition: opacity 0.2s ease-out, background-color 0.2s ease-out, transform 0.2s ease-out;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  overflow: hidden;
+  transition: padding-left 0.25s ease-out;
+}
+
+.team-modal__source-label {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.2;
+  transition: max-width 0.25s ease-out, opacity 0.2s ease-out;
 }
 
 .team-modal__source svg {
-  width: 14px;
-  height: 14px;
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
 }
 
-.team-modal__source:is(:hover, :focus-visible) {
-  opacity: 1;
-  background: rgba(18, 18, 18, 0.85);
-  transform: scale(1.08);
+@media (hover: hover) and (pointer: fine) {
+  .team-modal__source:is(:hover, :focus-visible) {
+    padding-left: 8px;
+  }
+
+  .team-modal__source:is(:hover, :focus-visible) .team-modal__source-label {
+    max-width: 80px;
+    opacity: 1;
+  }
 }
 
 .team-modal__nav {
