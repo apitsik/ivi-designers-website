@@ -588,7 +588,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .team-modal__source:is(:hover, :focus-visible) {
-    padding-left: 8px;
+    padding-left: 7px;
   }
 
   .team-modal__source:is(:hover, :focus-visible) .team-modal__source-label {
