@@ -557,7 +557,6 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 4px;
   padding: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
@@ -577,7 +576,7 @@
   white-space: nowrap;
   font-size: 12px;
   line-height: 1.2;
-  transition: max-width 0.25s ease-out, opacity 0.2s ease-out;
+  transition: max-width 0.25s ease-out, margin-right 0.25s ease-out, opacity 0.2s ease-out;
 }
 
 .team-modal__source svg {
@@ -594,6 +593,7 @@
 
   .team-modal__source:is(:hover, :focus-visible) .team-modal__source-label {
     max-width: 80px;
+    margin-right: 4px;
     opacity: 1;
   }
 }
