@@ -574,7 +574,7 @@ h1 {
       radial-gradient(130% 15% at 0% 0%, #a81b68 0%, #74114a 40%, rgba(70, 10, 40, 0) 100%),
       radial-gradient(30% 48% at 0% 16%, rgba(160, 24, 95, 0.8) 0%, rgba(90, 12, 52, 0.3) 55%, rgba(90, 12, 52, 0) 100%),
       radial-gradient(12% 40% at 100% 48%, rgba(150, 22, 90, 0.55) 0%, rgba(90, 12, 52, 0) 100%),
-      radial-gradient(80% 20% at 100% calc(100% - 30px - var(--bar, 0px) + 90px), #c80f6b 0%, #8a0a47 38%, rgba(69, 7, 39, 0.4) 68%, rgba(69, 7, 39, 0) 100%),
+      radial-gradient(80% 20% at 100% calc(100% - 30px - var(--bar, 0px) + 140px), #9c0c54 0%, #6a0837 38%, rgba(69, 7, 39, 0.4) 68%, rgba(69, 7, 39, 0) 100%),
       radial-gradient(50% 14% at 0% calc(100% - 30px - var(--bar, 0px)), rgba(125, 17, 70, 0.75) 0%, rgba(80, 10, 45, 0) 100%);
   }
 
