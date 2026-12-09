@@ -323,6 +323,8 @@ h1 {
 
 @media (hover: none) and (pointer: coarse) {
   .hero {
+    transform: none;
+    will-change: auto;
     --bar: max(calc(100lvh - 100svh), 150px);
     min-height: calc(100vh + var(--bar));
     min-height: calc(100svh + var(--bar));
