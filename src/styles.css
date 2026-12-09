@@ -321,6 +321,15 @@ h1 {
   transform: translateZ(0);
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100lvh;
+    --bar: calc(100lvh - 100svh);
+    padding-bottom: calc(158px + var(--bar));
+  }
+}
+
 .hero__background {
   position: absolute;
   inset: 0;
@@ -547,7 +556,7 @@ h1 {
   }
 
   .hero {
-    padding: 70px 16px 137px;
+    padding: 70px 16px calc(137px + var(--bar, 0px));
   }
 
   .hero__text {

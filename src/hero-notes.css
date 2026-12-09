@@ -266,3 +266,15 @@
     max-width: none;
   }
 }
+
+@media (hover: none) and (pointer: coarse) {
+  .hero-notes {
+    bottom: calc(32px + var(--bar, 0px));
+  }
+}
+
+@media (hover: none) and (pointer: coarse) and (max-width: 720px) {
+  .hero-notes {
+    bottom: calc(20px + var(--bar, 0px));
+  }
+}
