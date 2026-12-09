@@ -1001,3 +1001,18 @@
 .team.is-flow .team-photo img {
   filter: none;
 }
+
+@media (hover: none) and (pointer: coarse) {
+  html.team-flow {
+    scroll-snap-type: y proximity;
+  }
+}
+
+.team.is-flow .team-flow__slot {
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.team.is-flow .team-flow__others {
+  scroll-snap-align: start;
+}

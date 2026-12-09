@@ -1192,7 +1192,7 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
       list.forEach((st) => applyStick(st, 0));
       return;
     }
-    const t0 = performance.now() + 600;
+    const t0 = performance.now() + 150;
     const step = (now) => {
       let done = true;
       list.forEach((st, k) => {
@@ -1213,8 +1213,6 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
         const el = e.target;
         if (e.isIntersecting && !el.classList.contains('is-in')) {
           el.classList.add('is-in');
-          const i = slots.indexOf(el);
-          if (i >= 0) stickAll(items[i], true);
           if (el === others) {
             titleOthers?.classList.add('is-in');
             photos.forEach((p) => p.node.classList.add('is-live'));
@@ -1226,7 +1224,10 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
         } else if (!e.isIntersecting && below && el.classList.contains('is-in')) {
           el.classList.remove('is-in');
           const i = slots.indexOf(el);
-          if (i >= 0) stickAll(items[i], false);
+          if (i >= 0) {
+            stickAll(items[i], false);
+            delete el.dataset.stuck;
+          }
           if (el === others) titleOthers?.classList.remove('is-in');
         }
       });
@@ -1235,6 +1236,19 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
   );
   slots.forEach((slot) => io.observe(slot));
   io.observe(others);
+
+  const center = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        const i = slots.indexOf(e.target);
+        if (i < 0 || !e.isIntersecting || e.target.dataset.stuck) return;
+        e.target.dataset.stuck = '1';
+        stickAll(items[i], true);
+      });
+    },
+    { rootMargin: '-30% 0px -30% 0px' },
+  );
+  slots.forEach((slot) => center.observe(slot));
 
   let lastW = window.innerWidth;
   window.addEventListener('resize', () => {
