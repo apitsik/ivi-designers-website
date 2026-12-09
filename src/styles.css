@@ -332,8 +332,18 @@ h1 {
     padding-bottom: calc(158px + var(--bar));
   }
 
-  .hero.is-pinned {
-    position: sticky;
+  @supports (animation-timeline: scroll()) {
+    .hero {
+      animation: hero-hold linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 calc(100svh + var(--bar));
+    }
+  }
+}
+
+@keyframes hero-hold {
+  to {
+    transform: translate3d(0, calc(100svh + var(--bar)), 0);
   }
 }
 
