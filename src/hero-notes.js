@@ -40,6 +40,7 @@ const NOTES = [
 
 const DEPTH = 3;
 const THROW = 90;
+const HINT_DELAY = 2600;
 
 export function initHeroNotes(hero) {
   if (!hero || !NOTES.length) return;
@@ -137,6 +138,37 @@ export function initHeroNotes(hero) {
   }, true);
 
   paint();
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let hint = null;
+    const stop = () => {
+      clearTimeout(timer);
+      hint?.cancel();
+      root.removeEventListener('pointerdown', stop);
+      root.removeEventListener('pointerenter', stop);
+    };
+    const timer = setTimeout(() => {
+      const top = order[0];
+      if (!top || drag) return;
+      top.el.style.willChange = 'translate';
+      hint = top.el.animate(
+        [
+          { translate: '0px', offset: 0 },
+          { translate: '-22px', offset: 0.28 },
+          { translate: '4px', offset: 0.52 },
+          { translate: '-14px', offset: 0.76 },
+          { translate: '0px', offset: 1 },
+        ],
+        { duration: 1300, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' },
+      );
+      hint.onfinish = () => {
+        top.el.style.willChange = '';
+        stop();
+      };
+    }, HINT_DELAY);
+    root.addEventListener('pointerdown', stop);
+    root.addEventListener('pointerenter', stop);
+  }
 }
 
 function build(note, remove) {

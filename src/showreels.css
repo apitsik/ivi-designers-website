@@ -200,13 +200,6 @@
 .video-modal__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0);
-  -webkit-backdrop-filter: blur(0px);
-  backdrop-filter: blur(0px);
-  transition: background 0.35s ease-out, -webkit-backdrop-filter 0.35s ease-out, backdrop-filter 0.35s ease-out;
-}
-
-.video-modal--open .video-modal__overlay {
   background:
     radial-gradient(
       120% 90% at 50% 45%,
@@ -217,6 +210,14 @@
     rgba(18, 18, 22, 0.74);
   -webkit-backdrop-filter: blur(48px);
   backdrop-filter: blur(48px);
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+  will-change: opacity;
+  transform: translateZ(0);
+}
+
+.video-modal--open .video-modal__overlay {
+  opacity: 1;
 }
 
 .video-modal__close {
@@ -239,6 +240,8 @@
   opacity: 0;
   transform: translateY(24px) scale(0.98);
   transition: opacity 0.35s ease-out, transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: opacity, transform;
+  backface-visibility: hidden;
 }
 
 .video-modal--open .video-modal__dialog {
@@ -294,6 +297,12 @@
   height: 100%;
   border: 0;
   transform: scale(var(--video-crop, 1));
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.video-modal__frame iframe.is-ready {
+  opacity: 1;
 }
 
 .video-modal__title {
@@ -483,8 +492,8 @@ body.video-modal-open {
 }
 
 .video-modal__tool svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 
 .showreel:has(.showreel__img.is-loaded) {

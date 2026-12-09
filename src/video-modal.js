@@ -209,5 +209,8 @@ function buildPlayer(id, name, { controls = false, start = 0, muted = false } = 
   iframe.allow = 'autoplay; fullscreen; picture-in-picture';
   iframe.allowFullscreen = true;
   iframe.title = name || 'Showreel';
+  const ready = () => iframe.classList.add('is-ready');
+  iframe.addEventListener('load', ready, { once: true });
+  setTimeout(ready, 2000);
   return iframe;
 }
