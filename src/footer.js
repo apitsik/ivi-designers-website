@@ -198,7 +198,7 @@ export function initFooter(footer) {
     draw();
   };
 
-  const logoCount = () => Math.max(6, Math.min(COUNT, Math.round((width / size) * 1.4)));
+  const logoCount = () => (width <= 720 ? 12 : Math.max(6, Math.min(COUNT, Math.round((width / size) * 1.4))));
 
   const wake = () => bodies.forEach(({ body }) => Sleeping.set(body, false));
 
