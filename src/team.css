@@ -858,7 +858,6 @@
     left: 0;
     width: 100%;
     height: 100lvh;
-    background: var(--page-bg);
   }
 
   .team[data-pin='fixed'] .team__stage {

@@ -429,7 +429,7 @@ export function initTeam(section, modal) {
     const travel = rect.height - (stage ? stage.clientHeight : window.innerHeight);
     const target = travel > 0 ? clamp(-rect.top / travel, 0, 1) : 0;
     pinStage(rect);
-    if (!COARSE.matches || shown < 0 || Math.abs(target - shown) > 0.2) {
+    if (!COARSE.matches || CSS_PIN || shown < 0 || Math.abs(target - shown) > 0.2) {
       shown = target;
       render(shown);
       return;

@@ -6,6 +6,8 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 const SMOOTHING = 0.3;
 const CAN_HOVER = window.matchMedia('(hover: hover) and (pointer: fine)');
 
+const TOUCH = window.matchMedia('(hover: none) and (pointer: coarse)');
+
 export function initShowreels(section) {
   section?.querySelectorAll('.showreel__img').forEach((img) => {
     const done = () => img.classList.add('is-loaded');
@@ -54,7 +56,7 @@ export function initShowreels(section) {
     const mid = window.innerHeight / 2;
     items.forEach((it) => {
       const center = gridTop + it.el.offsetTop + it.el.offsetHeight / 2;
-      it.target = (mid - center) * it.speed;
+      it.target = TOUCH.matches ? 0 : (mid - center) * it.speed;
     });
   };
 

@@ -180,3 +180,12 @@
 main {
   background-color: var(--color-bg);
 }
+
+.team,
+.awards,
+.awards__inner,
+.articles,
+.grid,
+.vacancies {
+  transition: background-color 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+}
