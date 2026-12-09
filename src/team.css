@@ -906,7 +906,7 @@
 /* ----- тест: блок команд без закрепления (?flow=1, только тач) ----- */
 .team.is-flow {
   height: auto !important;
-  padding: 200px 0 200px;
+  padding: 200px 0 120px;
 }
 
 .team.is-flow .team__stage {

@@ -1110,17 +1110,8 @@ function clamp(v, min, max) {
 }
 
 
-const FLOW_PHOTOS = [
-  [0.04, 0.2],
-  [0.5, 0.36],
-  [0.1, 0.58],
-];
-const FLOW_NOTES = [
-  [0.58, 0.13],
-  [0.0, 0.46],
-  [0.6, 0.69],
-  [0.26, 0.83],
-];
+const FLOW_PHOTOS = MOBILE_PHOTOS;
+const FLOW_NOTES = [[0.58, 0.2], ...MOBILE_NOTES.slice(1)];
 
 function initFlow({ section, scene, titleOthers, items, photos, notes }) {
   section.classList.add('is-flow');
@@ -1172,7 +1163,7 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
       slot.style.setProperty('--fh', `${(FOLDER_H * s).toFixed(1)}px`);
       items[i].el.style.setProperty('--u', s);
     });
-    const H = W * 1.95;
+    const H = W * 1.5;
     others.style.height = `${H.toFixed(1)}px`;
     const put = (arr, pos, sc) =>
       arr.forEach((it, k) => {
