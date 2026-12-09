@@ -1108,6 +1108,18 @@ function clamp(v, min, max) {
 }
 
 
+const FLOW_PHOTOS = [
+  [0.04, 0.2],
+  [0.5, 0.36],
+  [0.1, 0.58],
+];
+const FLOW_NOTES = [
+  [0.58, 0.13],
+  [0.0, 0.46],
+  [0.6, 0.69],
+  [0.26, 0.83],
+];
+
 function initFlow({ section, scene, titleOthers, items, photos, notes }) {
   section.classList.add('is-flow');
   section.querySelectorAll('img').forEach((img) => {
@@ -1158,7 +1170,7 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
       slot.style.setProperty('--fh', `${(FOLDER_H * s).toFixed(1)}px`);
       items[i].el.style.setProperty('--u', s);
     });
-    const H = W * 1.5;
+    const H = W * 1.95;
     others.style.height = `${H.toFixed(1)}px`;
     const put = (arr, pos, sc) =>
       arr.forEach((it, k) => {
@@ -1168,8 +1180,8 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
         it.node.style.setProperty('--x', `${((fx * W) / sc).toFixed(1)}px`);
         it.node.style.setProperty('--ty', `${((fy * H) / sc).toFixed(1)}px`);
       });
-    put(photos, MOBILE_PHOTOS, (W * 0.42) / 248);
-    put(notes, MOBILE_NOTES, (W * 0.34) / 180);
+    put(photos, FLOW_PHOTOS, (W * 0.42) / 248);
+    put(notes, FLOW_NOTES, (W * 0.34) / 180);
   };
 
   const timers = new Map();
@@ -1185,7 +1197,7 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
       item.el.classList.remove('is-focus');
       return;
     }
-    timers.set(item, setTimeout(() => item.el.classList.add('is-focus'), 50 + list.length * 160 + 450));
+    timers.set(item, setTimeout(() => item.el.classList.add('is-focus'), 120));
   };
   items.forEach((item) => stickAll(item, false));
 
