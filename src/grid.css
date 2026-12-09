@@ -109,7 +109,7 @@
 .grid__item--3 {
   flex: 1 0 0;
   width: auto;
-  aspect-ratio: 710 / 898;
+  align-self: stretch;
   border-radius: 500px;
 }
 
@@ -124,7 +124,7 @@
 
 .grid__item--4 {
   width: 100%;
-  aspect-ratio: 698 / 600;
+  aspect-ratio: 698 / 450;
 }
 
 .grid__item--5 {
@@ -139,7 +139,7 @@
 }
 
 .grid__row--3 {
-  width: 99.501%;
+  width: 100%;
 }
 
 .grid__col--3 {
@@ -159,8 +159,9 @@
 }
 
 .grid__item--9 {
-  width: 48.318%;
-  aspect-ratio: 1392 / 1160;
+  flex: 1 0 0;
+  width: auto;
+  align-self: stretch;
   border-radius: 200px;
 }
 
@@ -294,7 +295,8 @@
 
   .grid__item--3 {
     flex: 0 0 auto;
-    width: 49.375%;
+    width: calc(50% - 4px);
+    align-self: flex-start;
     aspect-ratio: 395 / 500;
     border-radius: 500px;
   }
@@ -324,7 +326,7 @@
 
   .grid__col--3 {
     flex: 0 0 auto;
-    width: 49.5%;
+    width: calc(50% - 4px);
   }
 
   .grid__item--7 {
@@ -340,6 +342,7 @@
   .grid__item--9 {
     flex: 1 0 0;
     width: auto;
+    align-self: flex-start;
     aspect-ratio: 396 / 424.125;
     border-radius: 80px;
   }
