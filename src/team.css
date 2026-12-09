@@ -877,6 +877,8 @@
 
     .team .team__stage,
     .team[data-pin] .team__stage {
+      overflow: visible;
+      clip-path: inset(0 0 -220px 0);
       position: absolute;
       top: 0;
       bottom: auto;
