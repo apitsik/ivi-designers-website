@@ -1121,7 +1121,10 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
   const slots = items.map((item, i) => {
     const slot = document.createElement('div');
     slot.className = 'team-flow__slot';
-    slot.appendChild(item.el);
+    const pin = document.createElement('div');
+    pin.className = 'team-flow__pin';
+    pin.appendChild(item.el);
+    slot.appendChild(pin);
     list.appendChild(slot);
     item.el.style.setProperty('--rot', `${tilts[i] || 0}deg`);
     item.el.classList.add('is-live');
@@ -1152,7 +1155,7 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
     const s = fw / FOLDER_W;
     slots.forEach((slot, i) => {
       slot.style.width = `${fw}px`;
-      slot.style.height = `${(FOLDER_H * s).toFixed(1)}px`;
+      slot.style.setProperty('--fh', `${(FOLDER_H * s).toFixed(1)}px`);
       items[i].el.style.setProperty('--u', s);
     });
     const H = W * 1.5;
@@ -1189,6 +1192,7 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
     cancelAnimationFrame(runs.get(item) || 0);
     const list = item.stickers.filter((st) => st.stuck);
     if (!on) {
+      item.el.classList.remove('is-focus');
       list.forEach((st) => applyStick(st, 0));
       return;
     }
@@ -1200,6 +1204,7 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
         if (raw < 1) done = false;
         applyStick(st, raw);
       });
+      if (done) item.el.classList.add('is-focus');
       runs.set(item, done ? 0 : requestAnimationFrame(step));
     };
     runs.set(item, requestAnimationFrame(step));
@@ -1246,7 +1251,7 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
         stickAll(items[i], true);
       });
     },
-    { rootMargin: '-30% 0px -30% 0px' },
+    { rootMargin: '-45% 0px -45% 0px' },
   );
   slots.forEach((slot) => center.observe(slot));
 

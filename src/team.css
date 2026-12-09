@@ -952,7 +952,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 88px;
+  gap: 24px;
   width: 100%;
 }
 
@@ -1002,17 +1002,12 @@
   filter: none;
 }
 
-@media (hover: none) and (pointer: coarse) {
-  html.team-flow {
-    scroll-snap-type: y proximity;
-  }
+html.team-flow .team.is-flow .team-flow__slot {
+  height: calc(var(--fh) + 75svh);
 }
 
-.team.is-flow .team-flow__slot {
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-}
-
-.team.is-flow .team-flow__others {
-  scroll-snap-align: start;
+.team-flow__pin {
+  position: sticky;
+  top: calc(50svh - var(--fh) / 2);
+  height: var(--fh);
 }
