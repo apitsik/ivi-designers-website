@@ -28,7 +28,7 @@ export function splitWords(el, startIndex = 0) {
   return index;
 }
 
-export function observeReveal(trigger, target = trigger, rootMargin = '0px 0px -35% 0px') {
+export function observeReveal(trigger, target = trigger, rootMargin = '0px 0px -12% 0px') {
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {

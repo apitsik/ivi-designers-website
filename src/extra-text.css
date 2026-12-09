@@ -208,3 +208,10 @@ html.past-hero body {
 .vacancies {
   background: transparent !important;
 }
+
+@media (hover: none) and (pointer: coarse) {
+  html:not(.past-hero),
+  html:not(.past-hero) body {
+    background-color: #6b1441;
+  }
+}

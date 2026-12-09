@@ -58,7 +58,7 @@ export function initShowreels(section) {
     const mid = window.innerHeight / 2;
     items.forEach((it) => {
       const center = gridTop + it.el.offsetTop + it.el.offsetHeight / 2;
-      it.target = TOUCH.matches ? 0 : (mid - center) * it.speed;
+      it.target = (mid - center) * it.speed;
     });
   };
 
@@ -66,7 +66,7 @@ export function initShowreels(section) {
     raf = 0;
     const dt = lastTime ? Math.min((now - lastTime) / 16.67, 3) : 1;
     lastTime = now;
-    const k = 1 - Math.pow(1 - SMOOTHING, dt);
+    const k = TOUCH.matches ? 1 : 1 - Math.pow(1 - SMOOTHING, dt);
 
     let moving = false;
     items.forEach((it) => {
@@ -86,6 +86,11 @@ export function initShowreels(section) {
 
   const onScroll = () => {
     measure();
+    if (TOUCH.matches) {
+      if (raf) cancelAnimationFrame(raf);
+      tick(performance.now());
+      return;
+    }
     if (!raf) raf = requestAnimationFrame(tick);
   };
 

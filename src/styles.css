@@ -632,3 +632,13 @@ h1 {
 .hero-notes.is-swiping * {
   cursor: var(--cursor-grabbing) !important;
 }
+
+@media (max-width: 720px) {
+  html.edge-test .footer,
+  html.edge-test .grid,
+  html.edge-test .articles,
+  html.edge-test .extra-text {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

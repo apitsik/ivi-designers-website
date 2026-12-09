@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#050005" />
+    <meta name="theme-color" content="#6b1441" />
     <title>Команда дизайна иви</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
@@ -16,15 +16,27 @@
     <link rel="preload" href="./hero-glow/glow-b.png" as="image" />
     <link rel="preload" href="./hero-glow/glow-c.png" as="image" />
     <link rel="preload" href="./hero-glow/ramp.png" as="image" />
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search).get('edge');
+        try {
+          if (q === '1') sessionStorage.setItem('edge', '1');
+          if (q === '0') sessionStorage.removeItem('edge');
+          if (sessionStorage.getItem('edge') === '1') document.documentElement.classList.add('edge-test');
+        } catch (e) {
+          if (q === '1') document.documentElement.classList.add('edge-test');
+        }
+      })();
+    </script>
     <style>
       .preloader { position: fixed; inset: 0; z-index: 100; background: #000; }
       @media (hover: none) and (pointer: coarse) { .preloader { position: absolute; inset: 0 0 auto 0; height: calc(100svh + 400px); padding-bottom: 400px; box-sizing: border-box; } }
       html { scrollbar-gutter: stable; }
       html.is-preloading { overflow: hidden; }
     </style>
-    <script type="module" crossorigin src="./assets/main-Cw6BOHWP.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/styles-C3Fhtcm_.js">
-    <link rel="stylesheet" crossorigin href="./assets/styles-DiY8gB3N.css">
+    <script type="module" crossorigin src="./assets/main-CUrazhPx.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/styles-CIaDCLvQ.js">
+    <link rel="stylesheet" crossorigin href="./assets/styles-DvOWAW3S.css">
   </head>
   <body>
     <div class="preloader" aria-hidden="true">
