@@ -212,7 +212,7 @@ html.past-hero body {
 @media (hover: none) and (pointer: coarse) {
   html:not(.past-hero),
   html:not(.past-hero) body {
-    background-color: #7d204c;
+    background-color: #5e0e3c;
   }
 }
 
