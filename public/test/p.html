@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Тест p</title>
+<style>
+html,body{margin:0;background:#050005;color:#fff;font:600 18px/1.3 -apple-system,sans-serif}
+.intro,.outro{height:80svh;padding:24px;box-sizing:border-box}
+.sec{position:relative;height:500svh;view-timeline:--sec block}
+.stage{position:sticky;top:0;width:100%;height:100svh;overflow:hidden;background:linear-gradient(#050005 0,#050005 60%,#1fd16a 100%)}
+.card{position:absolute;top:0;width:150px;height:150px;will-change:transform}
+.card img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+.card span{position:absolute;top:-28px;left:0;font-size:14px;white-space:nowrap}
+.js{left:8%}
+.css{left:52%;animation:move linear both;animation-timeline:--sec;animation-range:contain 0px contain calc(500svh - 100lvh)}
+@keyframes move{from{transform:translate3d(0,75svh,0) rotate(-14deg)}to{transform:translate3d(0,10svh,0) rotate(14deg)}}
+
+</style></head><body>
+<div class="intro">Тест p: sticky, высота 100svh<br><br>Листай вниз. Смотри: 1) дрожат ли картинки, 2) виден ли зелёный низ сцены под нижней панелью Safari или там чёрный прямоугольник.</div>
+<div class="sec"><div class="stage">
+  <div class="card js"><span>JavaScript</span><img src="../images/team/team-brand-sticker-1.png" alt=""></div>
+  <div class="card css"><span>CSS</span><img src="../images/team/team-brand-sticker-1.png" alt=""></div>
+</div></div>
+<div class="outro">конец</div>
+<script>
+var sec=document.querySelector('.sec'),el=document.querySelector('.js');
+function frame(){var r=sec.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
+var y=(75-65*p)*vh/100,rot=-14+28*p;
+el.style.transform='translate3d(0,'+y.toFixed(2)+'px,0) rotate('+rot.toFixed(2)+'deg)';requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
