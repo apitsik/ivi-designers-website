@@ -323,9 +323,9 @@ h1 {
 
 @media (hover: none) and (pointer: coarse) {
   .hero {
-    min-height: 100vh;
-    min-height: 100lvh;
-    --bar: calc(100lvh - 100svh);
+    --bar: max(calc(100lvh - 100svh), 150px);
+    min-height: calc(100vh + var(--bar));
+    min-height: calc(100svh + var(--bar));
     padding-bottom: calc(158px + var(--bar));
   }
 }
