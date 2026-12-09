@@ -921,6 +921,11 @@
 }
 
 .team.is-flow .team__scene {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  flex: none;
   width: 100%;
   max-width: none;
   aspect-ratio: auto;
@@ -933,6 +938,7 @@
 }
 
 .team.is-flow .team__title:not(.team__title--others) {
+  width: auto;
   position: relative;
   top: auto;
   left: auto;
@@ -973,6 +979,7 @@
 
 .team.is-flow .team__title--others {
   top: 0;
+  width: 100%;
   opacity: 1;
   filter: none;
 }
