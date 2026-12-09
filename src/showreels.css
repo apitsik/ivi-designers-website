@@ -499,3 +499,20 @@ body.video-modal-open {
 .showreel:has(.showreel__img.is-loaded) {
   background: transparent;
 }
+
+@media (hover: none) and (pointer: coarse) {
+  .is-css-parallax {
+    animation: showreel-parallax linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+}
+
+@keyframes showreel-parallax {
+  from {
+    transform: translate3d(0, calc((100svh + var(--h, 0px)) * var(--speed, 0) / -2), 0);
+  }
+  to {
+    transform: translate3d(0, calc((100svh + var(--h, 0px)) * var(--speed, 0) / 2), 0);
+  }
+}

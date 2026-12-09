@@ -27,6 +27,18 @@ export function initShowreels(section) {
     target: 0,
   }));
 
+  const CSS_PARALLAX = TOUCH.matches && typeof CSS !== 'undefined' && CSS.supports('animation-timeline: view()');
+  if (CSS_PARALLAX) {
+    const setSizes = () => items.forEach((it) => {
+      it.el.style.setProperty('--speed', it.speed);
+      it.el.style.setProperty('--h', `${it.el.offsetHeight}px`);
+      it.el.classList.add('is-css-parallax');
+    });
+    setSizes();
+    window.addEventListener('resize', setSizes);
+    items.length = 0;
+  }
+
   if (CAN_HOVER.matches && !REDUCED.matches) {
     section.querySelectorAll('.showreel[data-preview]').forEach(initPreview);
   }

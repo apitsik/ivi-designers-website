@@ -634,10 +634,10 @@ h1 {
 }
 
 @media (max-width: 720px) {
-  html.edge-test .footer,
-  html.edge-test .grid,
-  html.edge-test .articles,
-  html.edge-test .extra-text {
+  .footer,
+  .grid,
+  .articles,
+  .extra-text {
     padding-left: 0;
     padding-right: 0;
   }

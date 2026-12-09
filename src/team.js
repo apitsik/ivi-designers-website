@@ -567,16 +567,29 @@ export function initTeam(section, modal) {
   };
 
   const onScroll = () => {
-    if (CSS_PIN && COARSE.matches) {
-      measure();
-      return;
-    }
+    if (CSS_PIN && COARSE.matches) return;
     if (COARSE.matches) pinStage(section.getBoundingClientRect());
     if (!ticking) {
       ticking = true;
       requestAnimationFrame(measure);
     }
   };
+
+  if (CSS_PIN && COARSE.matches) {
+    let loop = 0;
+    const frame = () => {
+      measure();
+      loop = requestAnimationFrame(frame);
+    };
+    new IntersectionObserver((entries) => {
+      const on = entries.some((e) => e.isIntersecting);
+      if (on && !loop) loop = requestAnimationFrame(frame);
+      if (!on && loop) {
+        cancelAnimationFrame(loop);
+        loop = 0;
+      }
+    }).observe(section);
+  }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   let lastW = window.innerWidth;
