@@ -902,3 +902,95 @@
     filter: drop-shadow(1px 6px 8px rgba(0, 0, 0, 0.3));
   }
 }
+
+/* ----- тест: блок команд без закрепления (?flow=1, только тач) ----- */
+.team.is-flow {
+  height: auto !important;
+  padding: 120px 0 96px;
+}
+
+.team.is-flow .team__stage {
+  position: static !important;
+  height: auto !important;
+  animation: none !important;
+  transform: none !important;
+  translate: none !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  display: block;
+}
+
+.team.is-flow .team__scene {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 72px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.team.is-flow .team__title:not(.team__title--others) {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  padding: 0;
+  opacity: 1;
+  filter: none;
+}
+
+.team-flow__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 88px;
+  width: 100%;
+}
+
+.team-flow__slot {
+  position: relative;
+}
+
+.team.is-flow .team-folder {
+  opacity: 0;
+  transform: scale(var(--u, 1)) translate3d(0, 320px, 0);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  pointer-events: auto;
+}
+
+.team.is-flow .team-flow__slot.is-in .team-folder {
+  opacity: 1;
+  transform: scale(var(--u, 1)) translate3d(0, 0, 0);
+}
+
+.team-flow__others {
+  position: relative;
+  width: 100%;
+}
+
+.team.is-flow .team__title--others {
+  top: 0;
+  opacity: 1;
+  filter: none;
+}
+
+.team.is-flow .team-flow__others .team-photo,
+.team.is-flow .team-flow__others .team-note {
+  --o: 0;
+  --y: calc(var(--ty, 0px) + 420px);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transition-delay: calc(0.25s + var(--k, 0) * 0.12s);
+}
+
+.team.is-flow .team-flow__others.is-in .team-photo,
+.team.is-flow .team-flow__others.is-in .team-note {
+  --o: 1;
+  --y: var(--ty, 0px);
+}
+
+.team.is-flow .team-photo img {
+  filter: none;
+}

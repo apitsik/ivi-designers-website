@@ -31,6 +31,7 @@ const STICK_LEN = 0.15;
 
 const COARSE = window.matchMedia('(hover: none) and (pointer: coarse)');
 const CSS_PIN = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: view()');
+const FLOW = COARSE.matches && document.documentElement.classList.contains('team-flow');
 const COMPACT = window.matchMedia('(max-width: 720px), (max-width: 1366px) and (orientation: portrait)');
 const FOLDER_W = 660;
 const SCALE_PHONE = 0.446;
@@ -575,6 +576,11 @@ export function initTeam(section, modal) {
     }
   };
 
+  if (FLOW) {
+    initFlow({ section, scene, titleOthers, items, photos, notes });
+    return;
+  }
+
   if (CSS_PIN && COARSE.matches) {
     let loop = 0;
     const frame = () => {
@@ -1099,4 +1105,142 @@ function easeBack(t) {
 
 function clamp(v, min, max) {
   return Math.min(max, Math.max(min, v));
+}
+
+
+function initFlow({ section, scene, titleOthers, items, photos, notes }) {
+  section.classList.add('is-flow');
+  section.querySelectorAll('img').forEach((img) => {
+    img.loading = 'eager';
+    if (img.decode) img.decode().catch(() => {});
+  });
+
+  const list = document.createElement('div');
+  list.className = 'team-flow__list';
+  const tilts = [-3, 2.5, -2];
+  const slots = items.map((item, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'team-flow__slot';
+    slot.appendChild(item.el);
+    list.appendChild(slot);
+    item.el.style.setProperty('--rot', `${tilts[i] || 0}deg`);
+    item.el.classList.add('is-live');
+    item.el.tabIndex = 0;
+    return slot;
+  });
+
+  const others = document.createElement('div');
+  others.className = 'team-flow__others';
+  if (titleOthers) {
+    titleOthers.removeAttribute('aria-hidden');
+    others.appendChild(titleOthers);
+  }
+  photos.forEach((p, k) => {
+    p.node.style.setProperty('--k', k * 2);
+    others.appendChild(p.node);
+  });
+  notes.forEach((n, k) => {
+    n.node.style.setProperty('--k', k * 2 + 1);
+    n.stick.style.setProperty('--stick-rx', '0deg');
+    others.appendChild(n.node);
+  });
+  scene.append(list, others);
+
+  const place = () => {
+    const W = list.clientWidth;
+    const fw = Math.min(W - 24, 440);
+    const s = fw / FOLDER_W;
+    slots.forEach((slot, i) => {
+      slot.style.width = `${fw}px`;
+      slot.style.height = `${(FOLDER_H * s).toFixed(1)}px`;
+      items[i].el.style.setProperty('--u', s);
+    });
+    const H = W * 1.5;
+    others.style.height = `${H.toFixed(1)}px`;
+    const put = (arr, pos, sc) =>
+      arr.forEach((it, k) => {
+        const [fx, fy] = pos[k] || [0, 0];
+        it.node.style.setProperty('--u', sc);
+        it.node.style.setProperty('--boost', 1);
+        it.node.style.setProperty('--x', `${((fx * W) / sc).toFixed(1)}px`);
+        it.node.style.setProperty('--ty', `${((fy * H) / sc).toFixed(1)}px`);
+      });
+    put(photos, MOBILE_PHOTOS, (W * 0.42) / 248);
+    put(notes, MOBILE_NOTES, (W * 0.34) / 180);
+  };
+
+  const applyStick = (st, raw) => {
+    const s = easeBack(raw);
+    const curl = 1 - glide(raw);
+    const { node } = st;
+    node.style.setProperty('--y', `${st.y.toFixed(2)}px`);
+    node.style.setProperty('--lift', Math.max(0, 1 - s).toFixed(3));
+    node.style.setProperty('--squash', Math.max(0, s - 1).toFixed(3));
+    node.style.setProperty('--o', clamp(raw * 10, 0, 1).toFixed(3));
+    st.curl = curl;
+    if (st.sheet) {
+      bendSheet(st.sheet, curl);
+      node.classList.toggle('is-flat', curl < 0.003);
+    }
+  };
+
+  const runs = new Map();
+  const stickAll = (item, on) => {
+    cancelAnimationFrame(runs.get(item) || 0);
+    const list = item.stickers.filter((st) => st.stuck);
+    if (!on) {
+      list.forEach((st) => applyStick(st, 0));
+      return;
+    }
+    const t0 = performance.now() + 600;
+    const step = (now) => {
+      let done = true;
+      list.forEach((st, k) => {
+        const raw = clamp((now - t0 - k * 220) / 650, 0, 1);
+        if (raw < 1) done = false;
+        applyStick(st, raw);
+      });
+      runs.set(item, done ? 0 : requestAnimationFrame(step));
+    };
+    runs.set(item, requestAnimationFrame(step));
+  };
+  items.forEach((item) => stickAll(item, false));
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        const below = e.boundingClientRect.top > 0;
+        const el = e.target;
+        if (e.isIntersecting && !el.classList.contains('is-in')) {
+          el.classList.add('is-in');
+          const i = slots.indexOf(el);
+          if (i >= 0) stickAll(items[i], true);
+          if (el === others) {
+            titleOthers?.classList.add('is-in');
+            photos.forEach((p) => p.node.classList.add('is-live'));
+            notes.forEach((n) => {
+              n.node.classList.add('is-live');
+              n.node.tabIndex = 0;
+            });
+          }
+        } else if (!e.isIntersecting && below && el.classList.contains('is-in')) {
+          el.classList.remove('is-in');
+          const i = slots.indexOf(el);
+          if (i >= 0) stickAll(items[i], false);
+          if (el === others) titleOthers?.classList.remove('is-in');
+        }
+      });
+    },
+    { rootMargin: '0px 0px -15% 0px' },
+  );
+  slots.forEach((slot) => io.observe(slot));
+  io.observe(others);
+
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    place();
+  });
+  place();
 }
