@@ -906,7 +906,7 @@
 /* ----- тест: блок команд без закрепления (?flow=1, только тач) ----- */
 .team.is-flow {
   height: auto !important;
-  padding: 120px 0 96px;
+  padding: 200px 0 200px;
 }
 
 .team.is-flow .team__stage {
@@ -1032,4 +1032,23 @@
 
 .team.is-flow .team-folder.is-stick .team__sticker--stuck .team__sticker-paper {
   transform: rotate(var(--rot, 0deg)) scale(1);
+}
+
+.team.is-flow .team-note,
+.team.is-flow .team-note__stick,
+.team.is-flow .team-note__paper,
+.team.is-flow .team-note .team-note__sheet {
+  transform-style: flat;
+}
+
+.team.is-flow .team-note {
+  perspective: none;
+}
+
+.team.is-flow .team-flow__list {
+  margin-top: 64px;
+}
+
+.team.is-flow .team-flow__others {
+  margin-top: 72px;
 }
