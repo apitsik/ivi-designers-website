@@ -550,7 +550,7 @@ h1 {
     left: 0.31%;
     right: -361.8%;
     top: 5.37%;
-    bottom: 2.91%;
+    bottom: calc(2.91% + var(--bar, 0px));
     border-radius: 29.45vw;
     filter: blur(6vw);
   }
