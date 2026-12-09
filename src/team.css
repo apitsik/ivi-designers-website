@@ -511,8 +511,8 @@
 }
 
 .team-modal__card--stack .team-modal__dot {
-  top: 24px;
-  right: 24px;
+  top: 31px;
+  right: 31px;
 }
 
 .team-modal__card--poster video,
@@ -542,8 +542,8 @@
 
 .team-modal__dot {
   position: absolute;
-  top: 24px;
-  right: 24px;
+  top: 31px;
+  right: 31px;
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -552,12 +552,12 @@
 
 .team-modal__source {
   position: absolute;
-  top: 32px;
-  right: 32px;
+  top: 20px;
+  right: 20px;
   z-index: 2;
   display: flex;
   align-items: center;
-  padding: 6px;
+  padding: 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(9px);
@@ -574,7 +574,7 @@
   overflow: hidden;
   opacity: 0;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.2;
   transition: max-width 0.25s ease-out, margin-right 0.25s ease-out, opacity 0.2s ease-out;
 }
@@ -582,18 +582,18 @@
 .team-modal__source svg {
   display: block;
   flex: none;
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .team-modal__source:is(:hover, :focus-visible) {
-    padding-left: 7px;
+    padding-left: 13px;
   }
 
   .team-modal__source:is(:hover, :focus-visible) .team-modal__source-label {
-    max-width: 80px;
-    margin-right: 4px;
+    max-width: 120px;
+    margin-right: 6px;
     opacity: 1;
   }
 }
