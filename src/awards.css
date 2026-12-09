@@ -472,3 +472,30 @@
     bottom: 0;
   }
 }
+
+@supports (animation-timeline: view()) {
+  @media (hover: none) and (pointer: coarse) {
+    .awards.is-pinned {
+      view-timeline: --awards block;
+    }
+
+    .awards.is-pinned .awards__inner,
+    .awards.is-pinned[data-pin] .awards__inner {
+      position: absolute;
+      top: 0;
+      bottom: auto;
+      animation: awards-hold linear both;
+      animation-timeline: --awards;
+      animation-range: contain 0px contain var(--extra, 0px);
+    }
+  }
+}
+
+@keyframes awards-hold {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, var(--extra, 0px), 0);
+  }
+}

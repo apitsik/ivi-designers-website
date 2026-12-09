@@ -1185,7 +1185,7 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
       item.el.classList.remove('is-focus');
       return;
     }
-    timers.set(item, setTimeout(() => item.el.classList.add('is-focus'), 200 + list.length * 220 + 500));
+    timers.set(item, setTimeout(() => item.el.classList.add('is-focus'), 50 + list.length * 160 + 450));
   };
   items.forEach((item) => stickAll(item, false));
 
@@ -1229,7 +1229,7 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
         stickAll(items[i], true);
       });
     },
-    { rootMargin: '-45% 0px -45% 0px' },
+    { rootMargin: '0px 0px -33% 0px' },
   );
   slots.forEach((slot) => center.observe(slot));
 

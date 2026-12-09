@@ -166,13 +166,14 @@ export function initAwards(section) {
     const shift = Math.min(centered, atTop);
     inner.style.setProperty('--shift', `${shift.toFixed(1)}px`);
   };
+  const CSS_PIN = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: view()');
   const pinScroll = () => {
     const rect = section.getBoundingClientRect();
     const vh = inner.clientHeight;
     const travel = rect.height - vh;
     const state = rect.top > 0 ? 'top' : rect.bottom < vh ? 'end' : 'fixed';
     const prev = section.dataset.pin;
-    if (state !== prev) {
+    if (state !== prev && !CSS_PIN) {
       const at = (k) => (k === 'top' ? rect.top : k === 'end' ? rect.bottom - vh : 0);
       pinNudge += prev ? at(prev) - at(state) : 0;
       section.dataset.pin = state;
