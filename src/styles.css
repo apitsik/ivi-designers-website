@@ -325,10 +325,15 @@ h1 {
   .hero {
     transform: none;
     will-change: auto;
+    position: relative;
     --bar: max(calc(100lvh - 100svh), 150px);
     min-height: calc(100vh + var(--bar));
     min-height: calc(100svh + var(--bar));
     padding-bottom: calc(158px + var(--bar));
+  }
+
+  .hero.is-pinned {
+    position: sticky;
   }
 }
 
