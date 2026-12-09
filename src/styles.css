@@ -642,3 +642,10 @@ h1 {
     padding-right: 0;
   }
 }
+
+@media (hover: none) and (pointer: coarse) {
+  html,
+  body {
+    overscroll-behavior-y: auto;
+  }
+}
