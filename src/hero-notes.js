@@ -41,6 +41,9 @@ const NOTES = [
 const DEPTH = 3;
 const THROW = 90;
 const HINT_DELAY = 2600;
+const HINT_MS = 2200;
+const HINT_PAUSE = 3000;
+const HINT_RUNS = 2;
 
 export function initHeroNotes(hero) {
   if (!hero || !NOTES.length) return;
@@ -141,31 +144,34 @@ export function initHeroNotes(hero) {
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let hint = null;
+    let timer = 0;
+    let runs = 0;
     const stop = () => {
       clearTimeout(timer);
       hint?.cancel();
       root.removeEventListener('pointerdown', stop);
       root.removeEventListener('pointerenter', stop);
     };
-    const timer = setTimeout(() => {
+    const play = () => {
       const top = order[0];
       if (!top || drag) return;
-      top.el.style.willChange = 'translate';
+      runs += 1;
       hint = top.el.animate(
         [
           { translate: '0px', offset: 0 },
-          { translate: '-22px', offset: 0.28 },
-          { translate: '4px', offset: 0.52 },
-          { translate: '-14px', offset: 0.76 },
+          { translate: '-10px', offset: 0.35 },
+          { translate: '2px', offset: 0.65 },
+          { translate: '-5px', offset: 0.85 },
           { translate: '0px', offset: 1 },
         ],
-        { duration: 1300, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' },
+        { duration: HINT_MS, easing: 'cubic-bezier(0.37, 0, 0.63, 1)' },
       );
       hint.onfinish = () => {
-        top.el.style.willChange = '';
-        stop();
+        if (runs < HINT_RUNS) timer = setTimeout(play, HINT_PAUSE);
+        else stop();
       };
-    }, HINT_DELAY);
+    };
+    timer = setTimeout(play, HINT_DELAY);
     root.addEventListener('pointerdown', stop);
     root.addEventListener('pointerenter', stop);
   }

@@ -178,6 +178,5 @@
 }
 
 main {
-  background-color: var(--page-bg);
-  transition: background-color 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+  background-color: var(--color-bg);
 }
