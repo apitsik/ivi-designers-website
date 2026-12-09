@@ -634,10 +634,10 @@ h1 {
 }
 
 @media (max-width: 720px) {
-  .footer,
-  .grid,
-  .articles,
-  .extra-text {
+  html .footer,
+  html .grid,
+  html .articles,
+  html .extra-text {
     padding-left: 0;
     padding-right: 0;
   }
