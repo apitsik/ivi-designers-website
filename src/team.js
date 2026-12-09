@@ -708,7 +708,7 @@ function bendSheet(sheet, curl) {
 }
 
 function initStuck(items, reduced) {
-  if (reduced) return;
+  if (reduced || FLOW) return;
   items.forEach(({ stickers }) => {
     stickers.forEach((st) => {
       if (!st.stuck) return;
@@ -1172,42 +1172,20 @@ function initFlow({ section, scene, titleOthers, items, photos, notes }) {
     put(notes, MOBILE_NOTES, (W * 0.34) / 180);
   };
 
-  const applyStick = (st, raw) => {
-    const s = easeBack(raw);
-    const curl = 1 - glide(raw);
-    const { node } = st;
-    node.style.setProperty('--y', `${st.y.toFixed(2)}px`);
-    node.style.setProperty('--lift', Math.max(0, 1 - s).toFixed(3));
-    node.style.setProperty('--squash', Math.max(0, s - 1).toFixed(3));
-    node.style.setProperty('--o', clamp(raw * 10, 0, 1).toFixed(3));
-    st.curl = curl;
-    if (st.sheet) {
-      bendSheet(st.sheet, curl);
-      node.classList.toggle('is-flat', curl < 0.003);
-    }
-  };
-
-  const runs = new Map();
+  const timers = new Map();
   const stickAll = (item, on) => {
-    cancelAnimationFrame(runs.get(item) || 0);
+    clearTimeout(timers.get(item));
     const list = item.stickers.filter((st) => st.stuck);
+    list.forEach((st, k) => {
+      st.node.style.setProperty('--y', `${st.y.toFixed(2)}px`);
+      st.node.style.setProperty('--k', k);
+    });
+    item.el.classList.toggle('is-stick', on);
     if (!on) {
       item.el.classList.remove('is-focus');
-      list.forEach((st) => applyStick(st, 0));
       return;
     }
-    const t0 = performance.now() + 150;
-    const step = (now) => {
-      let done = true;
-      list.forEach((st, k) => {
-        const raw = clamp((now - t0 - k * 220) / 650, 0, 1);
-        if (raw < 1) done = false;
-        applyStick(st, raw);
-      });
-      if (done) item.el.classList.add('is-focus');
-      runs.set(item, done ? 0 : requestAnimationFrame(step));
-    };
-    runs.set(item, requestAnimationFrame(step));
+    timers.set(item, setTimeout(() => item.el.classList.add('is-focus'), 200 + list.length * 220 + 500));
   };
   items.forEach((item) => stickAll(item, false));
 

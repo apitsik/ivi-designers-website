@@ -1011,3 +1011,26 @@ html.team-flow .team.is-flow .team-flow__slot {
   top: calc(50svh - var(--fh) / 2);
   height: var(--fh);
 }
+
+.team.is-flow .team__sticker--stuck {
+  --lift: 0 !important;
+  --squash: 0 !important;
+  filter: drop-shadow(1px 4px 6px rgba(0, 0, 0, 0.28));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  transition-delay: calc(0.2s + var(--k, 0) * 0.22s);
+}
+
+.team.is-flow .team__sticker--stuck .team__sticker-paper {
+  transform: rotate(calc(var(--rot, 0deg) - 12deg)) scale(1.4);
+  transition: transform 0.55s cubic-bezier(0.34, 1.45, 0.64, 1);
+  transition-delay: calc(0.2s + var(--k, 0) * 0.22s);
+}
+
+.team.is-flow .team-folder.is-stick .team__sticker--stuck {
+  opacity: 1;
+}
+
+.team.is-flow .team-folder.is-stick .team__sticker--stuck .team__sticker-paper {
+  transform: rotate(var(--rot, 0deg)) scale(1);
+}
