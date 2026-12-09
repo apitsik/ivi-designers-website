@@ -210,6 +210,15 @@
         <path class="preloader-stroke__path" d="${PATH}" fill="none"
               stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
       </svg>`;
+    const EXTRA = window.matchMedia('(hover: none) and (pointer: coarse)').matches ? 400 : 0;
+    if (EXTRA) {
+      root.style.position = 'absolute';
+      root.style.top = '0';
+      root.style.left = '0';
+      root.style.right = '0';
+      root.style.bottom = 'auto';
+      root.style.height = `${window.innerHeight + EXTRA}px`;
+    }
     document.body.append(root);
     document.documentElement.classList.add('is-preloading');
 
@@ -219,7 +228,7 @@
     let thin = WIDTH_THIN;
     let fat = WIDTH_FAT;
     if (narrow) {
-      const H = (1000 * window.innerHeight) / Math.max(window.innerWidth, 1);
+      const H = (1000 * (window.innerHeight + EXTRA)) / Math.max(window.innerWidth, 1);
       root.querySelector('svg').setAttribute('viewBox', `0 0 1000 ${H.toFixed(1)}`);
       path.setAttribute('d', makePath(1000, H, 200));
       unit = '';

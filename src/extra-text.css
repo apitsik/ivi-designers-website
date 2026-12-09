@@ -12,8 +12,7 @@
   --page-bg: var(--color-black);
 }
 
-.showreels__panel,
-.extra-text {
+.showreels__panel {
   background-color: var(--page-bg);
   transition: background-color 0.8s cubic-bezier(0.33, 1, 0.68, 1);
 }
@@ -178,7 +177,7 @@
 }
 
 main {
-  background-color: var(--color-bg);
+  background-color: transparent;
 }
 
 .team,
@@ -188,4 +187,24 @@ main {
 .grid,
 .vacancies {
   transition: background-color 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+html,
+body {
+  transition: background-color 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+html.past-hero,
+html.past-hero body {
+  background-color: var(--page-bg);
+}
+
+.extra-text,
+.team,
+.awards,
+.awards__inner,
+.articles,
+.grid,
+.vacancies {
+  background: transparent !important;
 }

@@ -896,3 +896,9 @@
     transform: translate3d(0, calc(100svh * (1 + var(--steps)) - 100lvh), 0);
   }
 }
+
+@media (hover: none) and (pointer: coarse) {
+  .team__sticker--stuck {
+    filter: drop-shadow(1px 6px 8px rgba(0, 0, 0, 0.3));
+  }
+}

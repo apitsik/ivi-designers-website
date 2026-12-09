@@ -567,6 +567,10 @@ export function initTeam(section, modal) {
   };
 
   const onScroll = () => {
+    if (CSS_PIN && COARSE.matches) {
+      measure();
+      return;
+    }
     if (COARSE.matches) pinStage(section.getBoundingClientRect());
     if (!ticking) {
       ticking = true;

@@ -46,6 +46,8 @@ export function initShowreels(section) {
     const enter = clamp(1 - top / window.innerHeight, 0, 1);
     section.style.setProperty('--enter', enter.toFixed(4));
     document.documentElement.style.setProperty('--hero-fade', enter.toFixed(4));
+    const panelTop = section.querySelector('.showreels__panel').getBoundingClientRect().top;
+    document.documentElement.classList.toggle('past-hero', panelTop <= 0);
 
     if (head) {
       const stuck = clamp(-section.querySelector('.showreels__panel').getBoundingClientRect().top / (window.innerHeight * 0.8), 0, 1);
