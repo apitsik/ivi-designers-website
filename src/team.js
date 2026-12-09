@@ -932,6 +932,7 @@ function initDetail(modal) {
 
     name.textContent = folder.dataset.detailName || '';
     section?.classList.add('is-detail');
+    document.documentElement.classList.add('team-detail-open');
 
     const base = tpl.content.cloneNode(true);
     track.replaceChildren(base);
@@ -987,6 +988,7 @@ function initDetail(modal) {
     document.body.classList.remove('video-modal-open');
     lenis?.start();
     section?.classList.remove('is-detail');
+    document.documentElement.classList.remove('team-detail-open');
     cancelAnimationFrame(raf);
     raf = 0;
     vel = 0;

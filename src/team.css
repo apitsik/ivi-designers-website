@@ -1052,3 +1052,16 @@
 .team.is-flow .team-flow__others {
   margin-top: 160px;
 }
+
+.team-modal__note .team-modal__text {
+  font-size: var(--p3-size);
+  line-height: 1.2;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html.team-detail-open,
+  html.team-detail-open body {
+    background-color: #1d1d21 !important;
+    transition: none;
+  }
+}
