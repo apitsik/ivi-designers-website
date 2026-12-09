@@ -213,6 +213,7 @@ html.past-hero body {
   html:not(.past-hero),
   html:not(.past-hero) body {
     background-color: #5e0e3c;
+    transition: none;
   }
 }
 
