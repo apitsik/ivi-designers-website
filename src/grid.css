@@ -131,7 +131,7 @@
 .grid__item--5 {
   width: 59.169%;
   aspect-ratio: 413 / 275;
-  border-radius: 100px;
+  border-radius: 0;
 }
 
 .grid__item--6 {
@@ -332,7 +332,7 @@
   .grid__item--5 {
     width: 57.4%;
     aspect-ratio: 227.88 / 151.74;
-    border-radius: 48px;
+    border-radius: 0;
   }
 
   .grid__item--6 {
@@ -427,7 +427,7 @@
     gap: 8px;
   }
 
-  .grid__item--5 { width: 100%; aspect-ratio: 117.14 / 78; border-radius: 24px; }
+  .grid__item--5 { width: 100%; aspect-ratio: 117.14 / 78; border-radius: 0; }
   .grid__item--6 { width: 85.4%; aspect-ratio: 100 / 78; }
 
   .grid__button {
