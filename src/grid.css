@@ -124,7 +124,7 @@
 
 .grid__item--4 {
   width: 100%;
-  aspect-ratio: 698 / 450;
+  aspect-ratio: 698 / 510;
 }
 
 .grid__item--5 {
@@ -151,6 +151,10 @@
   width: 50.28%;
   aspect-ratio: 359 / 175;
   border-radius: 100px;
+}
+
+.grid__item--7 > img {
+  visibility: hidden;
 }
 
 .grid__item--8 {
