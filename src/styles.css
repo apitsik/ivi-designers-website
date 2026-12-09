@@ -569,12 +569,12 @@ h1 {
   }
 
   .hero__background::before {
-    left: 0.31%;
+    left: -1.2%;
     right: -361.8%;
-    top: 5.37%;
-    bottom: calc(2.91% + var(--bar, 0px));
+    top: 3.4%;
+    bottom: calc(1.4% + var(--bar, 0px));
     border-radius: 29.45vw;
-    filter: blur(6vw);
+    filter: blur(4.6vw);
   }
 
   .hero {

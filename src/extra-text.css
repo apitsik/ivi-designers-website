@@ -217,9 +217,14 @@ html.past-hero body {
 }
 
 @media (hover: none) and (pointer: coarse) {
-  html.is-preloading,
-  html.is-preloading body {
+  html.is-preloading:not(.pre-open),
+  html.is-preloading:not(.pre-open) body {
     background-color: var(--color-bg);
     transition: none;
+  }
+
+  html.is-preloading.pre-covered,
+  html.is-preloading.pre-covered body {
+    background-color: #ebe2e6;
   }
 }

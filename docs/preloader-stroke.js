@@ -185,6 +185,7 @@
 
   const whenSiteReady = () => {
     const app = new Promise((r) => window.addEventListener('app-ready', r, { once: true }));
+    document.documentElement.classList.add('pre-covered');
     window.__preloaderState = 'covered';
     window.dispatchEvent(new Event('preloader-covered'));
     return app.then(waitForAssets);
@@ -192,7 +193,7 @@
 
   let told = false;
   const done = () => {
-    document.documentElement.classList.remove('is-preloading');
+    document.documentElement.classList.remove('is-preloading', 'pre-covered', 'pre-open');
     if (told) return;
     told = true;
     window.__preloaderState = 'done';
@@ -265,6 +266,8 @@
       whenSiteReady,
       () => {
         root.classList.add('is-open');
+        document.documentElement.classList.remove('pre-covered');
+        document.documentElement.classList.add('pre-open');
         window.__preloaderState = 'open';
         window.dispatchEvent(new Event('preloader-open'));
       },
