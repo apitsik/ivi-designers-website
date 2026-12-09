@@ -17,18 +17,6 @@
     <link rel="preload" href="/hero-glow/glow-c.png" as="image" />
     <link rel="preload" href="/hero-glow/ramp.png" as="image" />
     <link rel="stylesheet" href="/src/styles.css" />
-    <script>
-      (function () {
-        var q = new URLSearchParams(location.search).get('flow');
-        try {
-          if (q === '1') sessionStorage.setItem('flow', '1');
-          if (q === '0') sessionStorage.removeItem('flow');
-          if (sessionStorage.getItem('flow') === '1') document.documentElement.classList.add('team-flow');
-        } catch (e) {
-          if (q === '1') document.documentElement.classList.add('team-flow');
-        }
-      })();
-    </script>
     <style>
       .preloader { position: fixed; inset: 0; z-index: 100; background: #000; }
       @media (hover: none) and (pointer: coarse) { .preloader { position: absolute; inset: 0 0 auto 0; height: calc(100svh + 400px); padding-bottom: 400px; box-sizing: border-box; } }

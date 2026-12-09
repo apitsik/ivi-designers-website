@@ -31,7 +31,7 @@ const STICK_LEN = 0.15;
 
 const COARSE = window.matchMedia('(hover: none) and (pointer: coarse)');
 const CSS_PIN = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: view()');
-const FLOW = COARSE.matches && document.documentElement.classList.contains('team-flow');
+const FLOW = COARSE.matches;
 const COMPACT = window.matchMedia('(max-width: 720px), (max-width: 1366px) and (orientation: portrait)');
 const FOLDER_W = 660;
 const SCALE_PHONE = 0.446;

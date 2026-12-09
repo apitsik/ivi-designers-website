@@ -903,7 +903,7 @@
   }
 }
 
-/* ----- тест: блок команд без закрепления (?flow=1, только тач) ----- */
+/* ----- блок команд на тач-устройствах: без закрепления ----- */
 .team.is-flow {
   height: auto !important;
   padding: 200px 0 120px;
@@ -1014,7 +1014,7 @@
 .team.is-flow .team__sticker--stuck {
   --lift: 0 !important;
   --squash: 0 !important;
-  filter: drop-shadow(1px 4px 6px rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.3));
   opacity: 0;
   transition: opacity 0.2s ease;
   transition-delay: calc(0.05s + var(--k, 0) * 0.16s);
