@@ -21,6 +21,7 @@
   --color-bg: #050005;
   --cursor-arrow: url('/cursors/arrow.svg') 3 1, url('/cursors/arrow.png') 3 1, default;
   --cursor-hand: url('/cursors/hand.svg') 10 1, url('/cursors/hand.png') 10 1, pointer;
+  --cursor-grabbing: url('/cursors/grabbing.svg') 11 11, url('/cursors/grabbing.png') 11 11, grabbing;
 
   --font-base: 'IVI Sans Base', system-ui, sans-serif;
 
@@ -597,4 +598,11 @@ h1 {
 .word {
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
+}
+
+.is-dragging,
+.is-dragging *,
+.hero-notes.is-swiping,
+.hero-notes.is-swiping * {
+  cursor: var(--cursor-grabbing) !important;
 }

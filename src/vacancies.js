@@ -30,11 +30,11 @@ const MAX_SHOTS = 7;
 const ROTATE_MAX = 12;
 const SIZE_JITTER = 0.1;
 const DRIFT = 18;
-const MIN_AGE_OPACITY = 0.22;
-const POP_MS = 520;
-const HOLD_MS = 200;
-const EXIT_MS = 320;
-const EVICT_MS = 160;
+const MIN_AGE_BRIGHTNESS = 0.22;
+const POP_MS = 900;
+const HOLD_MS = 400;
+const EXIT_MS = 800;
+const EVICT_MS = 500;
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -124,8 +124,8 @@ function initTrail(section) {
 
   const shots = [];
   let last = null;
-  const POP_EASE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
-  const EXIT_EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+  const POP_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const EXIT_EASE = 'cubic-bezier(0.33, 0, 0.3, 1)';
 
   const spawn = (x, y, dirX, dirY) => {
     const shot = document.createElement('div');
@@ -154,9 +154,8 @@ function initTrail(section) {
 
     entry.anim = shot.animate(
       [
-        { opacity: 0, transform: at(-dx, -dy, 0.5), offset: 0 },
-        { opacity: 1, transform: at(dx * 0.35, dy * 0.35, 1.05), offset: 0.62 },
-        { opacity: 1, transform: at(dx, dy, 1), offset: 1 },
+        { filter: 'brightness(0)', transform: at(-dx, -dy, 0.7) },
+        { filter: 'brightness(1)', transform: at(dx, dy, 1) },
       ],
       { duration: POP_MS, easing: POP_EASE, fill: 'forwards' },
     );
@@ -173,7 +172,7 @@ function initTrail(section) {
     const n = alive.length;
     alive.forEach((s, i) => {
       const t = n > 1 ? (n - 1 - i) / Math.max(MAX_SHOTS - 1, 1) : 0;
-      s.el.firstChild.style.opacity = (1 - Math.min(1, t) * (1 - MIN_AGE_OPACITY)).toFixed(3);
+      s.el.firstChild.style.filter = `brightness(${(1 - Math.min(1, t) * (1 - MIN_AGE_BRIGHTNESS)).toFixed(3)})`;
     });
   };
 
@@ -182,13 +181,13 @@ function initTrail(section) {
     entry.hiding = true;
     clearTimeout(entry.timer);
     const cs = getComputedStyle(entry.el);
-    const from = { opacity: cs.opacity, transform: cs.transform === 'none' ? '' : cs.transform };
+    const from = { filter: cs.filter, transform: cs.transform === 'none' ? '' : cs.transform };
     entry.anim?.cancel();
     const to = `translate(${entry.dx.toFixed(1)}px, ${(entry.dy + 14).toFixed(1)}px) rotate(${entry.rot.toFixed(2)}deg) scale(0.85)`;
     const anim = entry.el.animate(
       [
-        { opacity: from.opacity, transform: from.transform || `rotate(${entry.rot}deg)` },
-        { opacity: 0, transform: to },
+        { filter: from.filter, transform: from.transform || `rotate(${entry.rot}deg)` },
+        { filter: 'brightness(0)', transform: to },
       ],
       { duration, easing: EXIT_EASE, fill: 'forwards' },
     );
