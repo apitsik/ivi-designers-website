@@ -674,3 +674,17 @@ h1 {
     overscroll-behavior-y: auto;
   }
 }
+
+@media (hover: hover) and (pointer: fine) and (min-width: 721px) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    padding-top: clamp(96px, 17vh, 158px);
+    padding-bottom: clamp(96px, 17vh, 158px);
+  }
+
+  .hero__text {
+    gap: clamp(150px, 30vh, 280px);
+  }
+}
