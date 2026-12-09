@@ -149,18 +149,18 @@
 
 .grid__item--7 {
   width: 50.28%;
-  aspect-ratio: 359 / 205;
+  aspect-ratio: 359 / 175;
   border-radius: 100px;
 }
 
 .grid__item--8 {
   width: 100%;
-  aspect-ratio: 1920 / 1300;
+  aspect-ratio: 1920 / 1050;
 }
 
 .grid__item--9 {
   width: 48.318%;
-  aspect-ratio: 1392 / 1436;
+  aspect-ratio: 1392 / 1160;
   border-radius: 200px;
 }
 
