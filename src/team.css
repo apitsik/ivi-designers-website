@@ -869,4 +869,29 @@
     top: auto;
     bottom: 0;
   }
+
+  @supports (animation-timeline: view()) {
+    .team {
+      view-timeline: --team block;
+    }
+
+    .team .team__stage,
+    .team[data-pin] .team__stage {
+      position: absolute;
+      top: 0;
+      bottom: auto;
+      animation: team-hold linear both;
+      animation-timeline: --team;
+      animation-range: contain 0px contain calc(100svh * (1 + var(--steps)) - 100lvh);
+    }
+  }
+}
+
+@keyframes team-hold {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, calc(100svh * (1 + var(--steps)) - 100lvh), 0);
+  }
 }

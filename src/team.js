@@ -30,6 +30,7 @@ const STICK_GAP = 0.1;
 const STICK_LEN = 0.15;
 
 const COARSE = window.matchMedia('(hover: none) and (pointer: coarse)');
+const CSS_PIN = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: view()');
 const COMPACT = window.matchMedia('(max-width: 720px), (max-width: 1366px) and (orientation: portrait)');
 const FOLDER_W = 660;
 const SCALE_PHONE = 0.446;
@@ -397,7 +398,7 @@ export function initTeam(section, modal) {
   let ticking = false;
 
   const pinStage = (rect) => {
-    if (COARSE.matches && stage) {
+    if (COARSE.matches && stage && !CSS_PIN) {
       const sh = stage.clientHeight;
       const pin = rect.top > 0 ? 'top' : rect.bottom < sh ? 'end' : 'fixed';
       const prev = section.dataset.pin;
