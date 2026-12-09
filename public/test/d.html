@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Тест d</title>
+<style>
+html,body{margin:0;background:#050005;color:#fff;font:600 20px/1.3 -apple-system,sans-serif}
+.hero{min-height:calc(100svh + 300px);background:linear-gradient(#c327a5 0,#5a0c38 35%,#1fd16a 70%,#1fd16a 100%);padding:80px 20px 0}
+.rest{height:120vh;background:#fff;color:#000;padding:20px}
+</style>
+<style>html.is-preloading{overflow:hidden}</style></head><body>
+<div class="hero">Вариант d: + html overflow hidden первые 1.5 с (как у прелоадера)<br><br>Зелёный цвет внизу должен быть виден под нижней панелью Safari. Если под панелью чёрный прямоугольник, это воспроизвелось.</div>
+<div class="rest">дальше</div>
+<script>document.documentElement.classList.add('is-preloading');setTimeout(function(){document.documentElement.classList.remove('is-preloading')},1500);</script></body></html>
