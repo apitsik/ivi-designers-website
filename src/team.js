@@ -744,6 +744,7 @@ function initNotes(notes, reduced) {
 
     let sheet = null;
     const ready = () => {
+      if (FLOW) return;
       sheet = buildStrips(node, paper);
       if (sheet) bendSheet(sheet, 0);
     };
