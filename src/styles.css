@@ -567,6 +567,7 @@ h1 {
   }
 
   .hero__background::before {
+    display: none;
     inset: -30px;
     border-radius: 0;
     filter: blur(26px);
@@ -586,6 +587,7 @@ h1 {
   }
 
   .hero__background::before {
+    display: none;
     inset: -30px;
     border-radius: 0;
     filter: blur(26px);
