@@ -13,12 +13,6 @@ const NOTES = [
     award: true,
   },
   {
-    title: 'Вакансия бренд-дизайнера',
-    text: 'Виу-виу. Мы ищем тебя, отзовись',
-    url: 'https://corp.ivi.ru/vacancy/starshij-kommunikaczionnyj-dizajner/',
-    icon: 'images/widgets/widget-image3.jpg',
-  },
-  {
     title: 'Рассказали про визуал',
     text: 'Как визуальные UX/UI-решения вызывают нужные ощущения',
     url: 'https://vkvideo.ru/video-230171290_456239023?back_url=&list=03421556fd49e76ba8&preview=&screen=&source=&webcast=',
